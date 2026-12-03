@@ -12,19 +12,19 @@ class Element {
         this.color = color;
     }
 
-    public getId() {
+    public double getId() {
         return this.id;
     }
     
-    public getX() {
+    public double getX() {
         return this.x;
     }
 
-    public getY() {
+    public double getY() {
         return this.y;
     }
 
-    public getColor() {
+    public Color getColor() {
         return this.color;
     }
 }
