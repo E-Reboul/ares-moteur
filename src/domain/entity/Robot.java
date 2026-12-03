@@ -6,14 +6,16 @@ class Robot extends Element implements Movable, Damageable {
     private double vision;
     private double range;
     private Cargo cargo;
+    private int energyMax;
 
-    Robot(int id, int x, int y, Color color, int hp, int energy, double vision, double range, Cargo cargo) {
+    Robot(int id, int x, int y, Color color, int hp, int energy, double vision, double range, Cargo cargo, int energyMax) {
         super(id, x, y, color);
         this.hp = hp;
         this.energy = energy;
         this.vision = vision;
         this.range = range;
         this.cargo = cargo;
+        this.energyMax = energyMax;
     }
 
     public void move(double distance) {
@@ -38,5 +40,16 @@ class Robot extends Element implements Movable, Damageable {
         return this.hp;
     }
 
+    public int getEnergy(){
+        return  this.energy;
+    }
+
+    public void recoverEnergy(int amount) {
+        if ((energy+amount) > energyMax) {
+            energy = energyMax;
+        }else{
+            energy += amount;
+        }  
+    }
 
 }

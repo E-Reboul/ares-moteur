@@ -1,5 +1,5 @@
 public interface Damageable {
     void takeDamage(int amount);
-    double getHp();
+    int getHp();
     boolean isDestroyed();
 }

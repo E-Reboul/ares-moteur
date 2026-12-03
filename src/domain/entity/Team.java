@@ -5,7 +5,7 @@ class Team {
     private Robot[] robots;
     private Color color;
 
-    Team(double id, Robot[] robots, Color color) {
+    Team(int id, Robot[] robots, Color color) {
         this.id = id;
         this.score = 0;
         this.robots = robots;
