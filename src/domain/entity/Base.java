@@ -3,14 +3,17 @@ package domain.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Base {
+public class Base extends Element {
 
     private List<Crystal> crystals;
     private int capacity;
+    private double radius;
 
-    public Base(int capacity) {
+    public Base(int id, double x, double y, Color color, int capacity, double radius) {
+        super(id, x, y, color);
         this.crystals = new ArrayList<>();
         this.capacity = capacity;
+        this.radius = radius;
     }
 
     public List<Crystal> storeIn(List<Crystal> incoming) {
@@ -28,5 +31,9 @@ public class Base {
 
     public int getAmountCrystals() {
         return this.crystals.size();
+    }
+
+    public double getRadius() {
+        return this.radius;
     }
 }
