@@ -6,55 +6,124 @@ import domain.behavior.Movable;
 class Robot extends Element implements Movable, Damageable {
 
     private int hp;
+    private int hpMax;
     private int energy;
+    private int energyMax;
     private double direction;
     private double vision;
     private double range;
     private Cargo cargo;
-    private int energyMax;
 
-    Robot(int id, int x, int y, Color color, int hp, int energy, double vision, double range, Cargo cargo, int energyMax) {
+    Robot(int id, double x, double y, Color color, int hp, int energy, double vision, double range, Cargo cargo, int energyMax) {
         super(id, x, y, color);
         this.hp = hp;
+        this.hpMax = hp;
         this.energy = energy;
+        this.energyMax = energyMax;
+        this.direction = 0;
         this.vision = vision;
         this.range = range;
         this.cargo = cargo;
-        this.energyMax = energyMax;
+    }
+
+    public void setDirection(double direction) {
+        double normalized = direction % 360;
+        this.direction = normalized < 0 ? normalized + 360 : normalized;
     }
 
     public void move(double distance) {
-        
+        if (distance <= 0 || this.isDestroyed()) return;
+
+        double radians = Math.toRadians(this.direction);
+        double newX = this.getX() + Math.cos(radians) * distance;
+        double newY = this.getY() + Math.sin(radians) * distance;
+        this.setPosition(newX, newY);
+    }
+
+    public boolean isInRange(Element target) {
+        return this.distanceTo(target) <= this.range;
+    }
+
+    public boolean onBase(Base base) {
+        double dx = this.getX() - base.getX();
+        double dy = this.getY() - base.getY();
+        return dx * dx + dy * dy <= base.getRadius() * base.getRadius();
+    }
+
+    public boolean mine(Crystal crystal) {
+        if (this.cargo == null || crystal == null) return false;
+
+        return this.cargo.addCrystal(crystal);
+    }
+
+    public boolean deposit(Base base) {
+        if (this.cargo == null || !this.onBase(base)) return false;
+
+        this.cargo.deliverTo(base);
+        return true;
     }
 
     public void takeDamage(int amount) {
         if (amount <= 0) return;
-        
-        this.hp -= amount;
 
-        if (this.hp < 0) {
-            this.hp = 0;
-        }
+        this.hp = Math.max(0, this.hp - amount);
+    }
+
+    public void repair(int amount) {
+        if (amount <= 0 || this.isDestroyed()) return;
+
+        this.hp = Math.min(this.hpMax, this.hp + amount);
     }
 
     public boolean isDestroyed() {
         return this.hp <= 0;
     }
 
+    public boolean hasEnergy(int amount) {
+        return this.energy >= amount;
+    }
+
+    public void spendEnergy(int amount) {
+        if (amount <= 0) return;
+
+        this.energy = Math.max(0, this.energy - amount);
+    }
+
+    public void recoverEnergy(int amount) {
+        if (amount <= 0) return;
+
+        this.energy = Math.min(this.energyMax, this.energy + amount);
+    }
+
     public int getHp() {
         return this.hp;
     }
 
-    public int getEnergy(){
-        return  this.energy;
+    public int getHpMax() {
+        return this.hpMax;
     }
 
-    public void recoverEnergy(int amount) {
-        if ((energy+amount) > energyMax) {
-            energy = energyMax;
-        }else{
-            energy += amount;
-        }  
+    public int getEnergy() {
+        return this.energy;
     }
 
+    public int getEnergyMax() {
+        return this.energyMax;
+    }
+
+    public double getDirection() {
+        return this.direction;
+    }
+
+    public double getVision() {
+        return this.vision;
+    }
+
+    public double getRange() {
+        return this.range;
+    }
+
+    public Cargo getCargo() {
+        return this.cargo;
+    }
 }

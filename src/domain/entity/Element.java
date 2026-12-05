@@ -2,19 +2,19 @@ package domain.entity;
 
 class Element {
 
-    private double id;
+    private int id;
     private double x;
     private double y;
     private Color color;
 
-    Element(double id, double x, double y, Color color) {
+    Element(int id, double x, double y, Color color) {
         this.id = id;
         this.x = x;
         this.y = y;
         this.color = color;
     }
 
-    public double getId() {
+    public int getId() {
         return this.id;
     }
     
@@ -28,5 +28,14 @@ class Element {
 
     public Color getColor() {
         return this.color;
+    }
+
+    protected void setPosition(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public double distanceTo(Element other) {
+        return Math.hypot(other.getX() - this.x, other.getY() - this.y);
     }
 }
