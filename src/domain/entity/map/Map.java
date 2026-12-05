@@ -1,3 +1,5 @@
+package domain.entity.map;
+
 import java.util.ArrayList;
 import java.util.List;
 

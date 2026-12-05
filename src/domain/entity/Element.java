@@ -1,3 +1,5 @@
+package domain.entity;
+
 class Element {
 
     private double id;

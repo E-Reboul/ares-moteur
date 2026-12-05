@@ -1,3 +1,8 @@
+package domain.entity;
+
+import domain.behavior.Damageable;
+import domain.behavior.Movable;
+
 class Robot extends Element implements Movable, Damageable {
 
     private int hp;
