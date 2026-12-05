@@ -1,3 +1,5 @@
+package domain.entity;
+
 class Team {
     
     private int id;

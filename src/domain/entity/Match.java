@@ -1,3 +1,5 @@
+package domain.entity;
+
 public class Match {
     private Robot r1;
     private Robot r2;

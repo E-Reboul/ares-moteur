@@ -1,3 +1,5 @@
+package domain.entity.map;
+
 public class Cell {
 
     private final double x;
