@@ -26,6 +26,11 @@ class Element {
         return this.y;
     }
 
+    protected void setPositions(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
     public Color getColor() {
         return this.color;
     }
