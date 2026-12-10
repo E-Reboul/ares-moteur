@@ -91,4 +91,12 @@ class Robot extends Element implements Movable, Damageable {
         return true;
     }
 
+    public void deposit(Team team) {
+        Base base = team.getBase();
+        if (isDestroyed() || cargo == null || base == null || !team.contains(this)) return;
+        if (base.isTouched(getX(), getY())) {
+            cargo.deliverTo(base);
+        }
+    }
+
 }

@@ -5,28 +5,32 @@ import java.util.List;
 
 public class Base {
 
-    private List<Crystal> crystals;
-    private int capacity;
+    private final List<Crystal> crystals;
+    private final double x;
+    private final double y;
+    private final double width;
+    private final double height;
 
-    public Base(int capacity) {
+    Base(double x, double y, double width, double height) {
         this.crystals = new ArrayList<>();
-        this.capacity = capacity;
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
     }
 
-    public List<Crystal> storeIn(List<Crystal> incoming) {
-        int freeSpace = this.capacity - this.crystals.size();
-        int toStore = Math.min(freeSpace, incoming.size());
-
-        this.crystals.addAll(incoming.subList(0, toStore));
-
-        return new ArrayList<>(incoming.subList(toStore, incoming.size()));
+    public boolean isTouched(double robotX, double robotY) {
+        if (robotX >= x && robotX < x + width && robotY >= y && robotY < y + height) {
+            return true;
+        }
+        return false;
     }
 
-    public boolean isFull() {
-        return this.crystals.size() >= this.capacity;
+    void storeIn(List<Crystal> incoming) {
+        crystals.addAll(incoming);
     }
 
     public int getAmountCrystals() {
-        return this.crystals.size();
+        return crystals.size();
     }
 }

@@ -5,27 +5,33 @@ import java.util.List;
 
 public class Cargo {
 
-    private int capacity;
-    private List<Crystal> crystals;
+    private static final int MAX_CAPACITY = 3;
 
-    public Cargo(int capacity) {
+    private int capacity;
+    private final List<Crystal> crystals;
+
+    Cargo(int capacity) {
+        if (capacity < 0 || capacity > MAX_CAPACITY) {
+            throw new IllegalArgumentException("capacité max atteinte");
+        }
         this.capacity = capacity;
         this.crystals = new ArrayList<>();
     }
 
     public boolean addCrystal(Crystal crystal) {
-        if (this.crystals.size() >= this.capacity) {
+        if (crystals.size() >= capacity) {
             return false;
         }
-        this.crystals.add(crystal);
+        crystals.add(crystal);
         return true;
     }
 
-    public void deliverTo(Base base) {
-        this.crystals = base.storeIn(this.crystals);
+    void deliverTo(Base base) {
+        base.storeIn(crystals);
+        crystals.clear();
     }
 
     public List<Crystal> getCrystals() {
-        return new ArrayList<>(this.crystals);
+        return new ArrayList<>(crystals);
     }
 }
