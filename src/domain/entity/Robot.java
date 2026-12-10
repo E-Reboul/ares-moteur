@@ -6,7 +6,7 @@ import domain.behavior.Movable;
 class Robot extends Element implements Movable, Damageable {
 
     private int hp;
-    private int hpMax;
+    private final int hpMax;
     private int energy;
     private int energyMax;
     private double direction;
@@ -31,8 +31,14 @@ class Robot extends Element implements Movable, Damageable {
         this.direction = normalized < 0 ? normalized + 360 : normalized;
     }
 
+    @Override
+    public boolean canMove(double distance) {
+        return distance > 0 && !this.isDestroyed();
+    }
+
+    @Override
     public void move(double distance) {
-        if (distance <= 0 || this.isDestroyed()) return;
+        if (!this.canMove(distance)) return;
 
         double radians = Math.toRadians(this.direction);
         double newX = this.getX() + Math.cos(radians) * distance;
@@ -63,6 +69,7 @@ class Robot extends Element implements Movable, Damageable {
         return true;
     }
 
+    @Override
     public void takeDamage(int amount) {
         if (amount <= 0) return;
 
@@ -75,6 +82,7 @@ class Robot extends Element implements Movable, Damageable {
         this.hp = Math.min(this.hpMax, this.hp + amount);
     }
 
+    @Override
     public boolean isDestroyed() {
         return this.hp <= 0;
     }
@@ -83,10 +91,11 @@ class Robot extends Element implements Movable, Damageable {
         return this.energy >= amount;
     }
 
-    public void spendEnergy(int amount) {
-        if (amount <= 0) return;
+    public boolean spendEnergy(int amount) {
+        if (amount < 0 || !this.hasEnergy(amount)) return false;
 
-        this.energy = Math.max(0, this.energy - amount);
+        this.energy -= amount;
+        return true;
     }
 
     public void recoverEnergy(int amount) {
@@ -95,6 +104,7 @@ class Robot extends Element implements Movable, Damageable {
         this.energy = Math.min(this.energyMax, this.energy + amount);
     }
 
+    @Override
     public int getHp() {
         return this.hp;
     }
