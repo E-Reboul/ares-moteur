@@ -67,12 +67,6 @@ class Robot extends Element implements Movable, Damageable {
         return true;
     }
 
-    public boolean deposit(Team team) {
-        if (this.isDestroyed() || team == null || !team.contains(this)) return false;
-
-        return this.deposit(team.getBase());
-    }
-
     @Override
     public void takeDamage(int amount) {
         if (amount <= 0) return;
