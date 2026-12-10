@@ -15,15 +15,15 @@ class Element {
     }
 
     public double getId() {
-        return this.id;
+        return id;
     }
     
     public double getX() {
-        return this.x;
+        return x;
     }
 
     public double getY() {
-        return this.y;
+        return y;
     }
 
     protected void setPositions(double x, double y) {
@@ -32,6 +32,6 @@ class Element {
     }
 
     public Color getColor() {
-        return this.color;
+        return color;
     }
 }

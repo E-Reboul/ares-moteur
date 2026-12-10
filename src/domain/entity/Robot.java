@@ -26,11 +26,11 @@ class Robot extends Element implements Movable, Damageable {
     }
 
     public int getHp() {
-        return this.hp;
+        return hp;
     }
 
     public int getHpMax() {
-        return this.hpMax;
+        return hpMax;
     }
 
     public void setDirection(double direction) {
@@ -38,13 +38,21 @@ class Robot extends Element implements Movable, Damageable {
     }
 
     public double getDirection() {
-        return this.direction;
+        return direction;
+    }
+
+    @Override
+    public boolean canMove(double distance) {
+        if (distance > 0 && !isDestroyed()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
     public void move(double distance) {
-        if (distance <= 0 || isDestroyed()) return;
-        double angle = Math.toRadians(this.direction);
+        if (!canMove(distance)) return;
+        double angle = Math.toRadians(direction);
         double dx = distance * Math.cos(angle);
         double dy = distance * Math.sin(angle);
         setPositions(getX() + dx, getY() + dy);
@@ -52,34 +60,34 @@ class Robot extends Element implements Movable, Damageable {
 
     public void takeDamage(int amount) {
         if (amount <= 0) return;
-        this.hp -= amount;
-        if (this.hp < 0) {
-            this.hp = 0;
+        hp -= amount;
+        if (hp < 0) {
+            hp = 0;
         }
     }
 
     public boolean isDestroyed() {
-        return this.hp <= 0;
+        return hp <= 0;
     }
 
     public int getEnergy(){
-        return  this.energy;
+        return  energy;
     }
 
     public void recoverEnergy(int amount) {
         if (amount <= 0) return;
-        this.energy += Math.min(amount, this.energyMax - this.energy);
+        energy += Math.min(amount, energyMax - energy);
     }
 
     public void recoverHp(int amount) {
         if (amount <= 0 || isDestroyed()) return;
-        this.hp += Math.min(amount, this.hpMax - this.hp);
+        hp += Math.min(amount, hpMax - hp);
     }
 
 
     public boolean spendEnergy(int amount) {
-        if (amount < 0 || amount > this.energy) return false;
-        this.energy -= amount;
+        if (amount < 0 || amount > energy) return false;
+        energy -= amount;
         return true;
     }
 
