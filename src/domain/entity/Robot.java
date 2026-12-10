@@ -51,9 +51,7 @@ class Robot extends Element implements Movable, Damageable {
     }
 
     public boolean onBase(Base base) {
-        double dx = this.getX() - base.getX();
-        double dy = this.getY() - base.getY();
-        return dx * dx + dy * dy <= base.getRadius() * base.getRadius();
+        return base != null && base.isTouched(this.getX(), this.getY());
     }
 
     public boolean mine(Crystal crystal) {
@@ -67,6 +65,12 @@ class Robot extends Element implements Movable, Damageable {
 
         this.cargo.deliverTo(base);
         return true;
+    }
+
+    public boolean deposit(Team team) {
+        if (this.isDestroyed() || team == null || !team.contains(this)) return false;
+
+        return this.deposit(team.getBase());
     }
 
     @Override

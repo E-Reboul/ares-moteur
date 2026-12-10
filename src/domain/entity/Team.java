@@ -6,34 +6,40 @@ class Team {
     private int score;
     private Robot[] robots;
     private Color color;
+    private final Base base;
 
-    Team(int id, Robot[] robots, Color color) {
+    Team(int id, Robot[] robots, Color color, Base base) {
         this.id = id;
         this.score = 0;
         this.robots = robots;
         this.color = color;
+        this.base = base;
+    }
+
+    public Base getBase() {
+        return base;
     }
 
     public boolean contains(Robot robot) {
-        for (Robot r : this.robots) {
+        for (Robot r : robots) {
             if (r == robot) return true;
         }
         return false;
     }
 
     public int getId() {
-        return this.id;
+        return id;
     }
 
     public int getScore() {
-        return this.score;
+        return score;
     }
 
     public Robot[] getRobots() {
-        return this.robots;
+        return robots;
     }
 
     public Color getColor() {
-        return this.color;
+        return color;
     }
 } 

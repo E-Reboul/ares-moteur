@@ -5,9 +5,9 @@ import java.util.List;
 
 public class Base extends Element {
 
-    private List<Crystal> crystals;
-    private int capacity;
-    private double radius;
+    private final List<Crystal> crystals;
+    private final int capacity;
+    private final double radius;
 
     public Base(int id, double x, double y, Color color, int capacity, double radius) {
         super(id, x, y, color);
@@ -16,8 +16,14 @@ public class Base extends Element {
         this.radius = radius;
     }
 
-    public List<Crystal> storeIn(List<Crystal> incoming) {
-        int freeSpace = this.capacity - this.crystals.size();
+    public boolean isTouched(double x, double y) {
+        double dx = x - this.getX();
+        double dy = y - this.getY();
+        return dx * dx + dy * dy <= this.radius * this.radius;
+    }
+
+    List<Crystal> storeIn(List<Crystal> incoming) {
+        int freeSpace = Math.max(0, this.capacity - this.crystals.size());
         int toStore = Math.min(freeSpace, incoming.size());
 
         this.crystals.addAll(incoming.subList(0, toStore));

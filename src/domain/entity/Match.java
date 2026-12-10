@@ -1,6 +1,7 @@
 package domain.entity;
 
 import java.util.Map;
+import java.util.Set;
 
 public class Match {
     private int moveEnergyCost;
@@ -26,13 +27,19 @@ public class Match {
         return turn >= maxTurns;
     }
 
-    public void endTurn(Map<Integer, Move> moves) {
+    public void endTurn(Map<Integer, Move> moves, Set<Integer> deposits) {
         if (isFinished()) {
             return;
         }
 
         for (Team team : teams) {
             for (Robot robot : team.getRobots()) {
+                if (deposits.contains(robot.getId())) {
+                    if (!moves.containsKey(robot.getId())) {
+                        robot.deposit(team);
+                    }
+                    continue;
+                }
                 Move move = moves.get(robot.getId());
                 if (move == null || !robot.canMove(move.getDistance())) continue;
                 if (!robot.spendEnergy(moveEnergyCost)) continue;
@@ -51,4 +58,7 @@ public class Match {
         turn++;
     }
 
+    public void getWinner(){
+        
+    }
 }
